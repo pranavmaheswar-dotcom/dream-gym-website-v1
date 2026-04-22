@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Dream Gym"
+version = "1.0.0"
+id = "artifacts/dream-gym"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25324
+
+[services.development]
+run = "pnpm --filter @workspace/dream-gym run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dream-gym", "run", "build" ]
+publicDir = "artifacts/dream-gym/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25324"
+BASE_PATH = "/"

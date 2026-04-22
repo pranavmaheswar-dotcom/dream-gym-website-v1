@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "d2RiuASy5mJ1Qr9U8cVEU"
+uri = "file://artifacts/dream-gym/public/images/hero.png"
+type = "image"
+title = "Luxury dark gym hero"
+
+[[generated]]
+id = "pnYUsyK7P6Xe34GtjTDlr"
+uri = "file://artifacts/dream-gym/public/images/training.png"
+type = "image"
+title = "Athletes training in luxury gym"
+
+[[generated]]
+id = "So4gE2YE0xLfFeov98fFY"
+uri = "file://artifacts/dream-gym/public/images/equipment.png"
+type = "image"
+title = "Clean modern gym equipment"
+
+[[generated]]
+id = "7CWJCHgX3GbMELCRnm5hs"
+uri = "file://artifacts/dream-gym/public/images/transformation1.png"
+type = "image"
+title = "Gym transformation before after"
+
+[[generated]]
+id = "ivpLXHGqTfybe0lti-RZn"
+uri = "file://artifacts/dream-gym/public/images/transformation2.png"
+type = "image"
+title = "Female fitness transformation"
