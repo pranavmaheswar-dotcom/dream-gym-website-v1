@@ -293,13 +293,15 @@ function AboutSection() {
               variants={fadeIn}
               className="text-gray-400 text-lg mb-8 leading-relaxed"
             >
-              Whether you're chasing your first pull-up or your tenth competition, you'll
-              train alongside people who care about the work. That's the standard here.
+              For <span className="text-primary font-semibold">more than two decades</span>,
+              we've been ruling the fitness industry in Kerala — shaping champions,
+              transforming everyday people, and setting the standard for what a serious
+              training facility should look like.
             </motion.p>
 
             <motion.div variants={staggerContainer} className="grid grid-cols-2 gap-6">
               <motion.div variants={fadeIn}>
-                <div className="text-3xl font-heading font-bold text-primary">15+</div>
+                <div className="text-3xl font-heading font-bold text-primary">25+</div>
                 <div className="text-sm text-gray-400 uppercase tracking-widest mt-1">
                   Years Experience
                 </div>
