@@ -89,26 +89,26 @@ function Navbar() {
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "Home")}
-          className="flex items-center gap-3"
+          className="flex items-center gap-3 min-w-0"
         >
           <img
             src={logoImg}
             alt="Dream Gym"
-            className="h-12 w-12 md:h-14 md:w-14 object-contain"
+            className="h-10 w-10 md:h-12 md:w-12 object-contain flex-shrink-0"
           />
-          <span className="text-xl md:text-2xl font-heading font-black tracking-tighter text-white uppercase hidden sm:inline">
+          <span className="text-lg md:text-xl font-heading font-black tracking-tighter text-white uppercase hidden sm:inline whitespace-nowrap">
             Dream<span className="text-primary">Gym</span>
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-8">
+          <ul className="flex items-center gap-5">
             {links.map((link) => (
               <li key={link}>
                 <a
                   href={`#${link.toLowerCase()}`}
                   onClick={(e) => handleNavClick(e, link)}
-                  className="text-sm font-medium text-gray-300 hover:text-primary transition-colors"
+                  className="text-sm font-medium text-gray-300 hover:text-primary transition-colors whitespace-nowrap"
                 >
                   {link}
                 </a>
@@ -117,14 +117,14 @@ function Navbar() {
           </ul>
           <Button
             onClick={() => scrollToId("contact")}
-            className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold uppercase tracking-wide rounded-none px-6"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold uppercase tracking-wide rounded-none px-6 whitespace-nowrap"
           >
             Join Now
           </Button>
         </div>
 
         <button
-          className="md:hidden text-white"
+          className="lg:hidden text-white"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -138,7 +138,7 @@ function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background border-b border-border overflow-hidden"
+            className="lg:hidden bg-background border-b border-border overflow-hidden"
           >
             <ul className="flex flex-col p-6 gap-4">
               {links.map((link) => (
@@ -201,7 +201,7 @@ function HeroSection() {
 
           <motion.h1
             variants={fadeIn}
-            className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-white leading-[1.05] mb-6 uppercase"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-heading font-black text-white leading-[1.05] mb-6 uppercase break-words"
           >
             Build Your <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-yellow-600">
@@ -211,7 +211,7 @@ function HeroSection() {
 
           <motion.p
             variants={fadeIn}
-            className="text-lg md:text-xl text-gray-300 mb-10 max-w-xl font-light"
+            className="text-base sm:text-lg md:text-xl text-gray-300 mb-10 max-w-xl font-light"
           >
             Train with Kerala's most dedicated coaches at Dream Gym. State-of-the-art
             equipment, premium atmosphere, and undeniable results.
@@ -275,9 +275,9 @@ function AboutSection() {
             </motion.span>
             <motion.h2
               variants={fadeIn}
-              className="text-3xl md:text-5xl font-heading font-bold mt-3 mb-6 uppercase"
+              className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mt-3 mb-6 uppercase leading-[1.1]"
             >
-              A Spacious, Disciplined <br />
+              A Spacious, Disciplined <br className="hidden sm:block" />
               <span className="text-primary">Training Ground</span>
             </motion.h2>
             <motion.p
@@ -396,7 +396,7 @@ function ServicesSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-heading font-bold mt-3 mb-6 uppercase"
+            className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mt-3 mb-6 uppercase leading-[1.1]"
           >
             Elite <span className="text-primary">Services</span>
           </motion.h2>
@@ -459,7 +459,7 @@ function TransformationsSection() {
   return (
     <section id="transformations" className="py-24 bg-background relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row gap-12 items-end justify-between mb-16">
+        <div className="flex flex-col lg:flex-row gap-10 lg:items-end lg:justify-between mb-16">
           <div className="max-w-2xl">
             <motion.span
               initial={{ opacity: 0 }}
@@ -473,7 +473,7 @@ function TransformationsSection() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-6xl font-heading font-black mt-3 mb-6 uppercase"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black mt-3 mb-2 uppercase leading-[1.05]"
             >
               Real Results.
               <br />
@@ -485,28 +485,32 @@ function TransformationsSection() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="grid grid-cols-3 gap-6 md:gap-10"
+            className="grid grid-cols-3 gap-4 sm:gap-8 lg:gap-10"
           >
             <div>
-              <div className="text-3xl md:text-4xl font-heading font-bold text-primary mb-1">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-1">
                 1000+
               </div>
-              <div className="text-xs text-gray-400 uppercase tracking-widest">
+              <div className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest">
                 Transformations
               </div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-heading font-bold text-primary mb-1 flex items-center gap-1">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-1 flex items-center gap-1">
                 4.7
-                <Star className="w-5 h-5 fill-current" />
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
               </div>
-              <div className="text-xs text-gray-400 uppercase tracking-widest">Rating</div>
+              <div className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest">
+                Rating
+              </div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-heading font-bold text-primary mb-1">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-1">
                 160+
               </div>
-              <div className="text-xs text-gray-400 uppercase tracking-widest">Reviews</div>
+              <div className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest">
+                Reviews
+              </div>
             </div>
           </motion.div>
         </div>
@@ -589,7 +593,7 @@ function WhyChooseSection() {
             <span className="text-primary font-bold tracking-widest uppercase text-sm">
               Why Choose Us
             </span>
-            <h2 className="text-3xl md:text-5xl font-heading font-bold mt-3 mb-6 uppercase">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mt-3 mb-6 uppercase leading-[1.1]">
               Built For The <span className="text-primary">Committed</span>
             </h2>
             <p className="text-gray-400 text-lg leading-relaxed">
@@ -671,7 +675,7 @@ function ReviewsSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-heading font-bold mt-3 uppercase"
+            className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mt-3 uppercase leading-[1.1]"
           >
             Trusted By <span className="text-primary">Kochi</span>
           </motion.h2>
@@ -715,7 +719,7 @@ function LocationSection() {
             <span className="text-primary font-bold tracking-widest uppercase text-sm">
               Visit Us
             </span>
-            <h2 className="text-3xl md:text-5xl font-heading font-bold mt-3 mb-8 uppercase">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mt-3 mb-8 uppercase leading-[1.1]">
               Find <span className="text-primary">Dream Gym</span>
             </h2>
 
@@ -835,7 +839,7 @@ function CTASection() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl lg:text-7xl font-heading font-black mb-8 uppercase max-w-4xl mx-auto leading-tight"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-black mb-8 uppercase max-w-4xl mx-auto leading-[1.05]"
         >
           Your Transformation
           <br />
